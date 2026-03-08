@@ -5,12 +5,20 @@ import { HttpClient } from '@angular/common/http';
 import { SQLite, SQLiteObject } from '@ionic-native/sqlite/ngx';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { BackgroundMode } from '@ionic-native/background-mode/ngx';
-
  
 export interface Serv {
   id: number,
   serverip: string,
   dateserver:string,
+ 
+}
+
+export interface Users {
+ 
+  id: number,
+  nombre: string,
+  apellido:string,
+  rut: string
  
 }
 
@@ -49,7 +57,17 @@ export interface Mnt {
   fecha: string,
   latitud : string,
   longitud: string,
+  observacion: string,
+  id_laboratorio: string,
+  inspector:  string,
+  profundidad: string,
+  metodo: string,
+  tipo_agua: string,
+  tipo_nivel: string,
+  hora_nivel: string
+
 }
+
 
 export interface Chart {
   value: number,
@@ -59,7 +77,6 @@ export interface Chart {
 
 
 export interface QAQC { 
-
  
  
   estacion: string, 
@@ -71,8 +88,7 @@ export interface QAQC {
   valor_conductividad: string,
   valor_oxigeno: string,
   valor_turbiedad: string,
-  valor_sdt: string,
-  
+  valor_sdt: string, 
 
   
 
@@ -104,6 +120,7 @@ export class DatabaseService {
   historicosp = new BehaviorSubject([]);
   historicosQAQC = new BehaviorSubject([]);
   actualizaciones = new BehaviorSubject([]);
+  usuarios =  new BehaviorSubject([]);
   progrmas_array : any;
   configSend='false';
 
@@ -113,7 +130,7 @@ export class DatabaseService {
     private backgroundMode: BackgroundMode,private plt: Platform,private sqlitePorter: SQLitePorter, private sqlite: SQLite, private http: HttpClient) {
     this.plt.ready().then(() => {
       this.sqlite.create({
-        name: 'monitoreo_rev1.23.db',
+        name: 'monitoreo_rev1.32.db',
         location: 'default'
       })
       .then((db: SQLiteObject) => {
@@ -144,6 +161,7 @@ export class DatabaseService {
             this.loadMonitoreoSending();
             this.loadParameters();
             this.loadUpdates();
+            this.loadUsuarios();
            // this.loadQaqc();
            // this.loadHistorico();
   
@@ -213,10 +231,80 @@ export class DatabaseService {
   getActulizaciones(): Observable<any[]> {
     return this.actualizaciones.asObservable();
   }
+  getUsuarios(): Observable<any[]> {
+    return this.usuarios.asObservable();
+  }
  
+
+  loadUsuarios()
+  {
+
+    let query = 'SELECT * FROM usuarios';
+
+    return this.database.executeSql(query, []).then(data => {
+      let usuarios = []; 
+      if (data.rows.length > 0){
+      
+
+        for (var i = 0; i < data.rows.length; i++) {   
+        
+
+          usuarios.push({ 
+            id: data.rows.item(i).id,           
+            nombre :data.rows.item(i).nombre,            
+            apellido :data.rows.item(i).apellido,
+            rut :data.rows.item(i).rut,   
+                      
+           });
+        }
+        console.log(usuarios);
+      }
+      this.usuarios.next(usuarios);
+    });
+
+  }
+
+  addUser(nombre, apellido, user,estado)
+  {
+     let data = [nombre,apellido,user,estado];
+     return this.database.executeSql('INSERT INTO usuarios (nombre,apellido,rut,estado) VALUES (?,?,?,?)', data).then(data => {
+      
+         this.loadUsuarios();
+         console.log(data);
+     
+     });
+
+  } 
+  borrarUsuario(id)
+  {
+    return this.database.executeSql('DELETE FROM usuarios WHERE id = ?', [id]).then(_ => {
+     
+      this.loadUsuarios();
+
+    });
+    
+  }
+  
+  habilitarUsuario(id)
+  {
+    return this.database.executeSql('update usuarios set estatus=1 WHERE id = ?', [id]).then(_ => {
+     
+      this.loadUsuarios();
+
+    });
+  }
+  deshabilitarUsuario(id)
+  {
+    return this.database.executeSql('update usuarios set estatus=0 WHERE id = ?', [id]).then(_ => {
+     
+      this.loadUsuarios();
+
+    });
+  }
  
 
   loadDevelopers() {
+    
     return this.database.executeSql('SELECT * FROM developer', []).then(data => {
       let developers: Dev[] = [];
  
@@ -263,12 +351,7 @@ export class DatabaseService {
     });
 
   }
-
   
-
-
-
-
   loadMonitoreos() {
     let query = 'SELECT * FROM  monitoreos order by fecha_medicion ASC';
     return this.database.executeSql(query, []).then(data => {
@@ -296,9 +379,7 @@ export class DatabaseService {
             hora_medicion :data.rows.item(i).hora_medicion,
             ischecked: data.rows.item(i).ischecked,
             color: color,
-            icon : icon,
-
-
+            icon : icon
                       
            });
         }
@@ -330,7 +411,7 @@ export class DatabaseService {
             aux =[];           
           }
           
-         // console.log(historicos);
+   
         }
         this.historicosp.next(historicos);
       });
@@ -338,8 +419,7 @@ export class DatabaseService {
 
       clearhistoric()
       {
-        this.historicosp = new BehaviorSubject([]); 
-    
+        this.historicosp = new BehaviorSubject([]);     
     
       }
       
@@ -438,19 +518,21 @@ export class DatabaseService {
                         
              }           
         
-           }
-           //serie={'name':parametro+' ['+estacion+']','data':historicosp,tooltip: {valueDecimals: 2, valueSuffix: templateQty[parametro]['unidad'] }};          
+           }           
            this.historicosQAQC.next(historicosp);
          });
  
          }   
-        
+
+
+
+       
              
 
 
-    addMonitoreo(programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multiparametro,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud) {
-      let data = [programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multiparametro,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud];
-       return this.database.executeSql('INSERT INTO monitoreos (programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multi,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', data).then(data => {
+    addMonitoreo(programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multiparametro,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud,profundidad,observacion,id_laboratorio,inspector,metodo,tipo_agua,tipo_nivel,hora_nivel) {
+      let data = [programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multiparametro,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud,profundidad,observacion,id_laboratorio,inspector,metodo,tipo_agua,tipo_nivel,hora_nivel];
+       return this.database.executeSql('INSERT INTO monitoreos (programa,estacion,equipo_nivel,valor_nivel,equipo_caudal,valor_caudal,equipo_multi,valor_temperatura,valor_ph,valor_conductividad,valor_oxigeno,equipo_turbiedad,valor_turbiedad,fecha_medicion,hora_medicion,ischecked,latitud,longitud,profundidad,observacion,id_laboratorio,inspector,metodo,tipo_agua,tipo_nivel,hora_nivel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', data).then(data => {
       this.loadMonitoreos();
       this.loadMonitoreoPending();
       this.loadMonitoreoSending();
@@ -529,21 +611,19 @@ export class DatabaseService {
 
       console.log(dataMonitoreo);     
       console.log(dataMonitoreo.programa)
-
       let id = dataMonitoreo.id_monitoreo;
-      console.log(id);      
+      console.log(id);    
 
-     return this.database.executeSql("update monitoreos set programa='"+dataMonitoreo.programa+"',equipo_nivel='"+dataMonitoreo.equipo_nivel+"',valor_nivel='"+dataMonitoreo.valor_nivel+"',equipo_caudal='"+dataMonitoreo.equipo_caudal+"',valor_caudal='"+dataMonitoreo.valor_caudal+"',equipo_multi='"+dataMonitoreo.equipo_multiparametro+"',valor_temperatura='"+dataMonitoreo.valor_temperatura+"',valor_ph='"+dataMonitoreo.valor_ph+"',valor_conductividad='"+dataMonitoreo.valor_conductividad+"',valor_oxigeno='"+dataMonitoreo.valor_oxigeno+"',equipo_turbiedad='"+dataMonitoreo.equipo_turbidimetro+"',valor_turbiedad='"+dataMonitoreo.valor_turbiedad+"' where id =?", [id]).then(_ => {
+
+     return this.database.executeSql("update monitoreos set programa='"+dataMonitoreo.programa+"',equipo_nivel='"+dataMonitoreo.equipo_nivel+"',valor_nivel='"+dataMonitoreo.valor_nivel+"',equipo_caudal='"+dataMonitoreo.equipo_caudal+"',valor_caudal='"+dataMonitoreo.valor_caudal+"',equipo_multi='"+dataMonitoreo.equipo_multiparametro+"',valor_temperatura='"+dataMonitoreo.valor_temperatura+"',valor_ph='"+dataMonitoreo.valor_ph+"',valor_conductividad='"+dataMonitoreo.valor_conductividad+"',valor_oxigeno='"+dataMonitoreo.valor_oxigeno+"',equipo_turbiedad='"+dataMonitoreo.equipo_turbidimetro+"',valor_turbiedad='"+dataMonitoreo.valor_turbiedad+"', profundidad='"+dataMonitoreo.profundidad+"',observacion='"+dataMonitoreo.observacion+"', id_laboratorio='"+dataMonitoreo.id_laboratorio+"' , inspector='"+dataMonitoreo.inspector+"', metodo='"+dataMonitoreo.metodo+"', tipo_agua='"+dataMonitoreo.tipo_agua+"' , tipo_nivel='"+dataMonitoreo.tipo_agua+"' , hora_nivel='"+dataMonitoreo.hora_nivel+"' where id =?", [id]).then(_ => {
        
         this.loadMonitoreos();
         this.loadMonitoreoPending();
         this.loadMonitoreoSending();
        
-     });
-      
+     });     
 
-    }
-  
+    }  
       
     deleteMonitoreos()
     {
@@ -614,12 +694,12 @@ export class DatabaseService {
 
       let query = "SELECT MAX("+parametro+") as max,MIN("+parametro+") as min,AVG("+parametro+") as avg FROM historicos WHERE estacion='"+estacion+"'";
       return this.database.executeSql(query, []).then(data => {
-
+       
         return { 
 
           max: data.rows.item(0).max,
           min: data.rows.item(0).min,       
-          avg : data.rows.item(0).avg,       
+          avg : data.rows.item(0).avg       
 
         }
 
@@ -714,6 +794,13 @@ export class DatabaseService {
 
   getMonitoreo(id): Promise<Mnt> {
     return this.database.executeSql('SELECT * FROM monitoreos WHERE id = ?', [id]).then(data => {
+
+      /*
+       metodo: string,
+  tipo_agua: string,
+  tipo_nivel: string,
+  hora_nivel: string
+      */
       
  
       return {
@@ -736,6 +823,15 @@ export class DatabaseService {
         fecha:data.rows.item(0).fecha_medicion,
         latitud: data.rows.item(0).latitud,
         longitud:data.rows.item(0).longitud,
+        profundidad: data.rows.item(0).profundidad,
+        observacion: data.rows.item(0).observacion,
+        id_laboratorio:data.rows.item(0).id_laboratorio,
+        inspector: data.rows.item(0).inspector,
+        metodo: data.rows.item(0).metodo,
+        tipo_agua: data.rows.item(0).tipo_agua,
+        tipo_nivel:data.rows.item(0).tipo_nivel,
+        hora_nivel: data.rows.item(0).hora_nivel
+
 
 
       }
@@ -793,7 +889,15 @@ export class DatabaseService {
             equipo_turb: data.rows.item(i).equipo_turbiedad,
             valor_turb: data.rows.item(i).valor_turbiedad,
             latitud: data.rows.item(i).latitud,
-            longitud: data.rows.item(i).longitud                      
+            longitud: data.rows.item(i).longitud,
+            profundidad: data.rows.item(i).profundidad,
+            observacion: data.rows.item(i).observacion,
+            id_laboratorio:data.rows.item(i).id_laboratorio,
+            inspector: data.rows.item(i).inspector,
+            metodo: data.rows.item(i).metodo,
+            tipo_agua: data.rows.item(i).tipo_agua,
+            tipo_nivel:data.rows.item(i).tipo_nivel,
+            hora_nivel: data.rows.item(i).hora_nivel                        
            });
         }
         console.log(monitoreos);
@@ -838,6 +942,26 @@ export class DatabaseService {
 
     let query = 'SELECT * FROM estaciones order by name';
     return this.database.executeSql(query, []).then(data => {
+      let estaciones = [];
+      if (data.rows.length > 0) {
+        for (var i = 0; i < data.rows.length; i++) {
+          estaciones.push({ 
+            id: data.rows.item(i).id,
+            name: data.rows.item(i).name,
+           
+           });
+        }
+      }
+      this.estaciones.next(estaciones);
+    });
+
+
+  }
+
+updtStations(programa){
+
+ 
+    return this.database.executeSql('SELECT * FROM estaciones WHERE programaID = ? ORDER BY name', [programa]).then(data => {
       let estaciones = [];
       if (data.rows.length > 0) {
         for (var i = 0; i < data.rows.length; i++) {
@@ -906,7 +1030,7 @@ export class DatabaseService {
       if (data.rows.length > 0) {
         for (var i = 0; i < data.rows.length; i++) {
           programas.push({ 
-            id: data.rows.item(i).codedatabase,
+            id: data.rows.item(i).programaId,
             name: data.rows.item(i).name,
            
            });

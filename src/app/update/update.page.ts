@@ -409,7 +409,7 @@ async ErrormessageDNS() {
 
   async deleteError() {
     const toast = await this.toastController.create({
-      message: 'Comrpruebe su password. Error al eliminar ',
+      message: 'Compruebe su password. Error al eliminar ',
       duration: 2000,
       color: 'danger'
     });

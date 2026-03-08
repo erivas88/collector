@@ -20,15 +20,10 @@
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
-
-  <div id="highcharts_result_historic" style="min-width: 310px; max-width: 800px; height: 400px; margin: 0 auto">
-
-    
-
-  </div>
+  <div id="highcharts_result_historic" style="min-width: 310px; max-width: 800px; height: 450px; margin: 0 auto">
+</div>
  
-   <!--<div ></div>--> 
-
+   
 
     <ion-segment [(ngModel)]="selectedView">
       <ion-segment-button value="devs">
@@ -40,9 +35,7 @@
     </ion-segment>
 
     <div [ngSwitch]="selectedView">
-
       <div *ngSwitchCase="'devs'">
-
         <ion-list style="padding-top: 0">
           
 
@@ -81,12 +74,7 @@
 
               <ng-template ionicSelectablePlaceholderTemplate>
                 Seleccione
-              </ng-template>       
-
-             
-        
-        
-           
+              </ng-template>
             </ionic-selectable>
           </ion-item>
         -->

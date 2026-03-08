@@ -12,7 +12,79 @@ INSERT or IGNORE INTO product(id, name, creatorId) VALUES (5, 'Drifty Co', 3);
 INSERT or IGNORE INTO product(id, name, creatorId) VALUES (6, 'Ionicons', 3);
 
 
-CREATE TABLE IF NOT EXISTS estaciones(id INTEGER PRIMARY KEY AUTOINCREMENT,name varchar, estacionId INTEGER UNIQUE );
+CREATE TABLE IF NOT EXISTS estaciones(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT, estacionId INTEGER UNIQUE, programaId INTEGER);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (1, 'Aguas Claras', 1,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (2, 'Qda. Caperuza', 2,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (3, 'PB-1', 3,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (4, 'PB-16', 4,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (5, 'PB-13', 5,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (6, 'PB-12', 6,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (7, 'PB-11', 7,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (8, 'MC-1', 8,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (9, 'SM7-1', 9,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (10, 'PB-10', 10,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (11, 'PB-8', 11,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (12, 'Qda. El Colo', 12,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (13, 'PMP-1 Portezuelo', 13,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (14, 'Pozo Sh-01', 14,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (15, 'PMP-2 Portezuelo', 15,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (16, 'Drenes Tranque El Mauro', 16,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (17, 'PRP-1', 17,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (18, 'PRP-2', 18,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (19, 'PRP-3', 19,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (20, 'SM7-3', 20,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (21, 'Pozo Centinela', 21,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (22, 'Canal de Devolución', 22,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (23, 'AS4', 23,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (24, 'SAL-1', 24,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (25, 'TES-1', 25,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (26, 'DGA-2', 26,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (27, 'PM-4', 27,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (28, 'MD-1', 28,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (29, 'PM-3', 29,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (30, 'AS-19', 30,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (31, 'Km36240', 31,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (32, 'PM-2', 32,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (33, 'DGA-1', 33,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (34, 'PM-1', 34,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (35, 'G-01', 35,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (36, 'G-02', 36,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (37, 'NORIA_ESCUELA', 37,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (38, 'El Romero-1', 38,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (39, 'G-03', 39,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (40, 'G-04', 40,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (41, 'G-05', 41,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (42, 'G-06', 42,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (43, 'El Tipay-1', 43,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (44, 'POZO_V.UGARTE', 44,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (45, 'Pozo Víctor Ugarte-1', 45,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (46, 'AS-8', 46,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (47, 'CPZ-6A', 47,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (48, 'CPZ-6', 48,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (49, 'CPZ-5', 49,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (50, 'CPZ-4', 50,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (51, 'CPZ-3', 51,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (52, 'APR Caimanes (LLAVE)', 52,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (53, 'APR Caimanes (Pozo)', 53,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (54, 'APR Caimanes B', 54,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (55, 'CPZ-1', 55,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (56, 'CPZ-2', 56,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (57, 'AS7', 57,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (58, 'Noria Sra María', 58,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (59, 'Pozo Monte Aranda', 59,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (60, 'GMA-1', 60,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (61, 'PMA9-1', 61,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (62, 'PMA-9', 62,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (63, 'AS-12-1', 63,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (64, 'PMA-10', 64,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (65, 'AS-17', 65,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (66, 'PMA-11', 66,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (67, 'AS-14', 67,1);
+INSERT or IGNORE INTO estaciones(id, name, estacionId,programaId) VALUES (68, 'Drenes', 68,1);
+
+
+
+
 /*
 INSERT or IGNORE INTO estaciones(id, name, estacionId) VALUES ('1', 'LXM-01', '1');
 INSERT or IGNORE INTO estaciones(id, name, estacionId) VALUES ('2', 'LXM-02', '2');
@@ -202,34 +274,43 @@ INSERT or IGNORE INTO parametros(id, name, value) VALUES (7, 'Turbiedad', 'turbi
 INSERT or IGNORE INTO parametros(id, name, value) VALUES (8, 'SDT','sdt');
 
 
-CREATE TABLE IF NOT EXISTS programas(id INTEGER PRIMARY KEY AUTOINCREMENT,name varchar UNIQUE, codedatabase INTEGER);
-/*INSERT or IGNORE INTO programas(id, name) VALUES (1, 'PMR-Ene 2021');
-INSERT or IGNORE INTO programas(id, name) VALUES (2, 'PMR-Feb 2021');*/
+CREATE TABLE IF NOT EXISTS programas(id INTEGER PRIMARY KEY AUTOINCREMENT,name varchar UNIQUE, programaId INTEGER);
+INSERT or IGNORE INTO programas(id, name, programaId) VALUES (1, 'MLP - Diciembre 2023',1);
+
 
 CREATE TABLE IF NOT EXISTS equipos(id INTEGER PRIMARY KEY AUTOINCREMENT,codigo TEXT,tipo_equipo TEXT, parametro TEXT,tipo TEXT);
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (1, 'GP-S-27','Molinete','Caudal','1');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (1, 'GP-S-027','Molinete','Caudal','1');
 INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (2, 'GP-S-131','Molinete','Caudal','1');
 INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (3, 'GP-S-283','Molinete','Caudal','1');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (4, 'GP-S-35','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (5, 'GP-S-113','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (6, 'GP-S-114','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (7, 'GP-S-284','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (8, 'GP-S-285','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (9, 'GP-S-291','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (10, 'GP-S-298','Pozómetro','Nivel','2');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (11, 'GP-S-87','Equipo','Fisicoquímicos','3');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (12, 'GP-S-241','Equipo ','Fisicoquímicos','3');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (13, 'GP-S-249','Sonda ','Fisicoquímicos','3');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (14, 'GP-S-253','Sonda','Fisicoquímicos','3');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (15, 'GP-S-275','Sonda','Fisicoquímicos','3');
-INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (16, 'GP-S-2758','Turbidiometro','Turbiedad','4');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (4, 'GP-S-035','Pozómetro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (5, 'GP-S-114','Pozómetro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (6, 'GP-S-284','Pozómetro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (7, 'GP-S-285','Pozómetro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (8, 'GP-S-298','Pozómetro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (9, 'GP-S-301','Flexometro','Nivel','2');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (11, 'GP-S-087','Equipo','Fisicoquímicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (12, 'GP-S-275','Equipo ','Fisicoquímicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (13, 'GP-S-309','Equipo ','Fisicoquímicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (14, 'GP-S-249','Sonda','Fisicoquímicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (15, 'GP-S-253','Sonda','Fisicoquímicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (16, 'GP-S-348','Sonda','Fisicoquimicos','3');
+INSERT or IGNORE INTO equipos(id, codigo,tipo_equipo,parametro,tipo) VALUES (17, 'GP-S-305','Turbidimetro','Turbiedad','4');
 
 
+
+ 
+   /*this.register['metodo']=null;
+    this.register['tipo_agua']=null;
+    this.register['tipo_nivel']=null;
+    this.register['hora_nivel']=null;*/
+
+
+CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY AUTOINCREMENT,nombre TEXT,apellido TEXT, rut TEXT, estado TEXT);
+INSERT or IGNORE INTO usuarios(id, nombre,apellido,rut,estado) VALUES (2, 'Rodrigo','Constanzo','26137981-K','1');
+INSERT or IGNORE INTO usuarios(id, nombre,apellido,rut,estado) VALUES (3, 'Consuelo','Gomez','26137985-K','1');
+INSERT or IGNORE INTO usuarios(id, nombre,apellido,rut,estado) VALUES (4, 'Makarena','Avila','26137985-K','1');
+INSERT or IGNORE INTO usuarios(id, nombre,apellido,rut,estado) VALUES (5, 'Jean','Corrales','26137985-K','1');
 CREATE TABLE IF NOT EXISTS programa_estacion(id_pestacion INTEGER PRIMARY KEY AUTOINCREMENT, id_table_mysql INTEGER UNIQUE, id_programa INTEGER,id_estacion INTEGER,nivel_enable varchar,caudal_enable varchar,tempe_enable varchar,ph_enable varchar,conductividad_enable varchar,oxigeno_enable varchar, turbiedad_enable varchar);
-
-
-CREATE TABLE IF NOT EXISTS monitoreos(id INTEGER PRIMARY KEY AUTOINCREMENT,programa TEXT, estacion TEXT, equipo_nivel TEXT, valor_nivel TEXT, equipo_caudal TEXT,valor_caudal TEXT,equipo_multi TEXT,valor_temperatura TEXT,valor_ph TEXT,valor_conductividad TEXT ,valor_oxigeno TEXT,equipo_turbiedad TEXT,valor_turbiedad,fecha_medicion date, hora_medicion TEXT, ischecked TEXT,serverip varchar,dateserver varchar,latitud varchar,longitud varchar);
-
-
-CREATE TABLE IF NOT EXISTS historicos(id INTEGER PRIMARY KEY AUTOINCREMENT,certificado varchar UNIQUE ,fecha date,estacion varchar,nivel varchar,caudal varchar, ph varchar,temperatura varchar,conductividad varchar, oxigeno varchar, turbiedad varchar, sdt varchar);
+CREATE TABLE IF NOT EXISTS monitoreos(id INTEGER PRIMARY KEY AUTOINCREMENT,programa TEXT, estacion TEXT, equipo_nivel TEXT, valor_nivel TEXT, equipo_caudal TEXT,valor_caudal TEXT,equipo_multi TEXT,valor_temperatura TEXT,valor_ph TEXT,valor_conductividad TEXT ,valor_oxigeno TEXT,equipo_turbiedad TEXT,valor_turbiedad,fecha_medicion date, hora_medicion TEXT, ischecked TEXT,serverip varchar,dateserver varchar,latitud varchar,longitud varchar, profundidad varchar, observacion varchar, id_laboratorio varchar, inspector varchar, metodo varchar, tipo_agua varchar, tipo_nivel varchar, hora_nivel varchar);
+CREATE TABLE IF NOT EXISTS historicos(id INTEGER PRIMARY KEY AUTOINCREMENT,certificado varchar,fecha date,estacion varchar,nivel varchar,caudal varchar, ph varchar,temperatura varchar,conductividad varchar, oxigeno varchar, turbiedad varchar, sdt varchar);
 

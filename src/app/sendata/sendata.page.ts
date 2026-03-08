@@ -8,11 +8,6 @@ import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { DNS } from '@ionic-native/dns/ngx';
 
 
-
-
-
-
-
 @Component({
   selector: 'app-sendata',
   templateUrl: './sendata.page.html',
@@ -223,7 +218,6 @@ isChecked:false
     
   }
   this.start = 8;
-
   console.log(this.mydata);*/
    
   }
@@ -345,17 +339,18 @@ isChecked:false
   }
   else{
 
-    let mobiledata = JSON.stringify(dataSend);
+    //let mobiledata = JSON.stringify(dataSend);
+    let mobiledata = dataSend;
     let respuesta, updates ;
     console.log(mobiledata);
     load.present().then(() => { 
-      this.http.post('https://www.gpconsultores.cl/api_rest/insert_new_data.php', {mobiledata}, {responseType: 'json'} ).subscribe(data => {
+    this.http.post('https://www.gpconsultores.cl/apicollector/process.php', {mobiledata}, {responseType: 'json'} ).subscribe(data => {
         console.log(data);  
         this.ServerResponse = data; 
         respuesta = data;
         this.updatingData= respuesta.response;
         updates = respuesta.response;
-        console.log(respuesta.response);
+        console.log("reply->",respuesta.response);
         this.UpdateDataServer(respuesta.response);    
         console.log(updates)
         this.ServerMessage(respuesta);
@@ -363,6 +358,7 @@ isChecked:false
        },  (error) => {                              //Error callback
         console.error('Callback Error');
         load.dismiss();
+        this.presentError(error.message);
       });
     });
     this.db.loadMonitoreos();
@@ -374,6 +370,17 @@ isChecked:false
   }
 
 }
+
+async presentError(message) {
+  const alert = await this.alertController.create({
+    header: 'Error',
+    message: message,
+    buttons: ['OK']
+  });
+
+  await alert.present();
+}
+
 UpdateDataServer(data)
 {
     console.log("outside ");
@@ -395,28 +402,53 @@ async presentAlert() {
 }
 
 async ServerMessage(servermessage) {
-
-  console.log(servermessage.insertados)
-
-  const alert = await this.alertController.create({
+  const cantidadInsertada = servermessage.insertados;
+  let mensaje;
   
- 
+  if (cantidadInsertada === 0) {
+      mensaje = 'Ninguna muestra fue ingresada, Verifique logs en servidor';
+  } else {
+      mensaje = cantidadInsertada > 1 ? `${cantidadInsertada} muestras ingresadas` : ' muestra ingresada';
+  }
+  
+  console.log(cantidadInsertada);
+  console.log(mensaje);  
+
+  /*const alert = await this.alertController.create({
     header: 'Respuesta',
     subHeader: '',
-    message: servermessage.insertados+ " Muestras Ingresadas",
+    message: `${cantidadInsertada} ${mensaje}`,
     buttons: [
-     {
+      {
         text: 'Ok',
         role: 'cancel',
         cssClass: 'secondary',
         handler: () => {
           console.log('Confirm Ok');
-          
+        }
+      }
+    ]
+  });*/
+
+  const alert = await this.alertController.create({
+    header: 'Respuesta',
+    subHeader: '',
+    message: `
+      <ion-icon name="information-circle" color="primary" size="large"></ion-icon>
+      ${cantidadInsertada} ${mensaje}
+    `,
+    buttons: [
+      {
+        text: 'Ok',
+        role: 'cancel',
+        cssClass: 'secondary',
+        handler: () => {
+          console.log('Confirm Ok');
         }
       }
     ]
   });
-  
+
   await alert.present();
 }
 

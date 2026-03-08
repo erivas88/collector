@@ -22,7 +22,8 @@ export class RegisterPage implements OnInit {
 
   developers: Dev[] = []; 
   products: Observable<any[]>; 
-  estaciones:Observable<any[]>; 
+  estaciones:Observable<any[]>;
+  usuarios:Observable<any[]>;  
   ultima :Observable<any[]>;
   programas : Observable<any[]>; 
   equipos_caudal  : Observable<any[]>;
@@ -91,7 +92,8 @@ export class RegisterPage implements OnInit {
         this.programas = this.db.getProgramas();
         this.equipos_caudal = this.db.getEquipoCaudal();
         this.equipos_nivel = this.db.getEquipoNivel();
-        this.equipos_multiparametro = this.db.getEquipoMultiparametro();       
+        this.equipos_multiparametro = this.db.getEquipoMultiparametro();
+        this.usuarios = this.db.getUsuarios();
 
       }
     });
@@ -111,9 +113,7 @@ export class RegisterPage implements OnInit {
   }
 
 
-  async locationError() { 
-
-  
+  async locationError() {   
 
     const toast = await this.toastController.create({
       message: 'Falló al obtener ubicación',
@@ -137,8 +137,8 @@ export class RegisterPage implements OnInit {
      });
 
      if((this.longitude==0)||(this.longitude==0)){
-      this.latitude  = 'No disponible';
-      this.longitude = 'No disponible';
+       this.latitude  = 'No disponible';
+       this.longitude = 'No disponible';
        this.locationError();
      }
      
@@ -147,6 +147,14 @@ export class RegisterPage implements OnInit {
   ShowModal()
   {
     alert('modal');
+  }
+  actualizarEstaciones(programa){
+    //alert(programa);
+    this.estaciones= new Observable<[]>(); //limpiar observable estaciones
+    this.db.updtStations(programa);
+    this.estaciones = this.db.getStations();
+
+    
   }
   ionViewWillEnter()
   {
@@ -178,8 +186,7 @@ export class RegisterPage implements OnInit {
 
     console.log(this.db.loadQaqck(estacion.trim())); 
 
-    this.db.loadQaqck(estacion.trim()).then(data => { 
-
+      this.db.loadQaqck(estacion.trim()).then(data => { 
       this.registrosDB = data;
 
       this.arrayCalidad = data;
@@ -194,6 +201,7 @@ export class RegisterPage implements OnInit {
       this.quality['sdt']=data.valor_sdt;
       this.quality['estacion']=data.estacion;
       this.quality['fecha']=data.fecha;
+
 
 
       console.log('inside',data);
@@ -231,6 +239,39 @@ export class RegisterPage implements OnInit {
 
   }
 
+  async limitarLongitud(event: any) {
+    const maxLength = 10;
+
+    if (event.target.value.length > maxLength) {
+        event.target.value = event.target.value.slice(0, maxLength);
+
+        const alert = await this.alertController.create({
+            header: 'Advertencia',
+            message: 'La longitud máxima permitida es de 10 caracteres.',
+            buttons: ['OK']
+        });
+
+        await alert.present();
+    }
+}
+
+
+async limitarLongitudTXT(event: any) {
+  const maxLength = 50;
+
+  if (event.target.value.length > maxLength) {
+      event.target.value = event.target.value.slice(0, maxLength);
+
+      const alert = await this.alertController.create({
+          header: 'Advertencia',
+          message: 'La longitud máxima permitida es de 50 caracteres.',
+          buttons: ['OK']
+      });
+
+      await alert.present();
+  }
+}
+
   
   ionViewDidLeave()
   {
@@ -244,8 +285,7 @@ export class RegisterPage implements OnInit {
     let equipo_nivel = Number(this.register['equipo_nivel']);
     let equipo_multiparametrico = Number(this.register['equipo_multiparametro']);
     let equipo_turbidiometro = Number(this.register['equipo_turbidiometro']);
-
-    this.db.addMonitoreo(programa,estacion.trim(),equipo_nivel,this.register['valor_nivel'],equipo_caudal,this.register['valor_caudal'],equipo_multiparametrico,this.register['valor_temperatura'],this.register['valor_ph'],this.register['valor_conductividad'],this.register['valor_oxigeno'],equipo_turbidiometro,this.register['valor_turbiedad'],this.convertDate(date),this.convertTime(),'false',this.latitude,this.longitude);
+    this.db.addMonitoreo(programa,estacion.trim(),equipo_nivel,this.register['valor_nivel'],equipo_caudal,this.register['valor_caudal'],equipo_multiparametrico,this.register['valor_temperatura'],this.register['valor_ph'],this.register['valor_conductividad'],this.register['valor_oxigeno'],equipo_turbidiometro,this.register['valor_turbiedad'],this.convertDate(date),this.convertTime(),'false',this.latitude,this.longitude,this.register['profundidad'],this.register['observacion'], this.register['id_laboratorio'], this.register['inspector'],this.register['metodo'],this.register['tipo_agua'],this.register['tipo_nivel'],this.register['hora_nivel']);
     this.reset();
     this.presentToast();
 
@@ -373,6 +413,20 @@ export class RegisterPage implements OnInit {
     this.register['valor_turbiedad']=null;
     this.register['valor_turbiedad']=null;
     this.register['equipo_multiparametro']=null;
+    this.register['profundidad']=null;
+    this.register['observacion']=null;
+    this.register['id_laboratorio']=null;
+    this.register['inspector']=null;
+    this.register['metodo']=null;
+    this.register['tipo_agua']=null;
+    this.register['tipo_nivel']=null;
+    this.register['hora_nivel']=null;
+
+   
+
+
+
+  
  
 
     this.templateQty = {'ph':{'icon':'chevron-forward','color':'primary','value':'','factor':'','unidad':' u.ph'},
@@ -406,7 +460,11 @@ export class RegisterPage implements OnInit {
     let equipo_nivel = Number(this.register['equipo_nivel']);
     let equipo_multiparametrico = Number(this.register['equipo_multiparametro']);
     let equipo_turbidiometro = Number(this.register['equipo_turbidiometro']);
-    this.db.addMonitoreo(programa,estacion.trim(),equipo_nivel,this.register['valor_nivel'],equipo_caudal,this.register['valor_caudal'],equipo_multiparametrico,this.register['valor_temperatura'],this.register['valor_ph'],this.register['valor_conductividad'],this.register['valor_oxigeno'],equipo_turbidiometro,this.register['valor_turbiedad'],this.convertDate(date),this.convertTime(),'false',this.latitude,this.longitude);
+
+    
+    
+
+    this.db.addMonitoreo(programa,estacion.trim(),equipo_nivel,this.register['valor_nivel'],equipo_caudal,this.register['valor_caudal'],equipo_multiparametrico,this.register['valor_temperatura'],this.register['valor_ph'],this.register['valor_conductividad'],this.register['valor_oxigeno'],equipo_turbidiometro,this.register['valor_turbiedad'],this.convertDate(date),this.convertTime(),'false',this.latitude,this.longitude,this.register['profundidad'],this.register['observacion'], this.register['id_laboratorio'], this.register['inspector'],this.register['metodo'],this.register['tipo_agua'],this.register['tipo_nivel'],this.register['hora_nivel']);
     this.reset();
     await loading.present();
     this.router.navigate(['/']);
@@ -443,7 +501,7 @@ export class RegisterPage implements OnInit {
 
   async presentToast() {
     const toast = await this.toastController.create({
-      message: 'Los datos se han almacenado',
+      message: '<ion-icon name="server-outline" class="toast-icon"></ion-icon> Los datos se han almacenado localmente.',
       duration: 2000
     });
     toast.present();
@@ -471,7 +529,7 @@ export class RegisterPage implements OnInit {
         else
         {
           this.templateQty[parameter]['color']='success';
-          this.templateQty[parameter]['icon']='checkmark-circle-outline';
+          this.templateQty[parameter]['icon']='checkmark-circle';
 
 
         }
@@ -481,7 +539,7 @@ export class RegisterPage implements OnInit {
     if(historicValue.trim()=='')
     {
         this.templateQty[parameter]['color']='success';
-        this.templateQty[parameter]['icon']='checkmark-circle-outline';
+        this.templateQty[parameter]['icon']='checkmark-circle';
         this.templateQty[parameter]['factor'] ='-'
 
     }

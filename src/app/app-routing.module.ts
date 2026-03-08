@@ -47,6 +47,10 @@ const routes: Routes = [
     path: 'configs',
     loadChildren: () => import('./configs/configs.module').then( m => m.ConfigsPageModule)
   },
+  {
+    path: 'users',
+    loadChildren: () => import('./users/users.module').then( m => m.UsersPageModule)
+  },
  
   
 ];

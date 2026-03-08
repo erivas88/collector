@@ -74,7 +74,7 @@
 
   
   
-        <div id="highcharts_result" style="min-width: 310px; max-width: 800px; height: 400px; margin: 0 auto"></div>
+        <div id="highcharts_result" style="min-width: 310px; max-width: 800px; height: 450px; margin: 0 auto"></div>
        
           
         <ion-item>
@@ -104,7 +104,6 @@
         </ion-grid>
 
         <ion-grid>
-
           <ion-row style="height: 50px;">
             <ion-col color="tertiary" >
               <div   class="gold"   > <ion-icon name="trending-down-outline"></ion-icon> <br> Min :<span style="font-size: 11px;"> {{ min }} </span> <br> </div>
@@ -113,11 +112,27 @@
               <div  class="gold"    > <span style="margin-bottom: 10px;"></span><ion-icon name="trending-up-outline"></ion-icon><br> Max : <span style="font-size: 11px;"> {{ max }} </span> <br>  </div>
             </ion-col>
             <ion-col color="primary">
-              <div  class="gold"    > <ion-icon name="stats-chart-outline"></ion-icon> <br> Prom : <span style="font-size: 11px;"> {{ avg }} </span> <br>  </div>
-           
+              <div  class="gold"    > <ion-icon name="stats-chart-outline"></ion-icon> <br> Prom : <span style="font-size: 11px;"> {{ avg }} </span> <br>  </div>           
            </ion-col>
-          </ion-row>
-      
+          </ion-row>      
+        </ion-grid>
+
+        <ion-grid>
+          <ion-row style="height: 50px;">
+            <ion-col color="tertiary" >
+              <div   class="gold"   > <ion-icon name="trending-down-outline"></ion-icon> <br>  μ (Media) :<span style="font-size: 11px;"> {{ media }} </span> <br> </div>
+            </ion-col>
+            <ion-col>
+              <div  class="gold"    > <span style="margin-bottom: 10px;"></span><ion-icon name="trending-up-outline"></ion-icon><br>  σ (DvSt) : <span style="font-size: 11px;"> {{ desviacion_estandar }} </span> <br>  </div>
+            </ion-col>
+            <ion-col >
+              <div class="{{ class4 }}" >
+                <ion-icon name="{{ icon4  }}"></ion-icon> <br>
+                Outlier: <span style="font-size: 11px;"> {{ outlier }} </span> <br>
+              </div>
+            </ion-col>
+            
+          </ion-row>      
         </ion-grid>
     
         

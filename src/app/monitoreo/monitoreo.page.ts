@@ -120,24 +120,38 @@ export class MonitoreoPage implements OnInit {
       this.registrosdb= data;
 
       let  programa = this.register['programa'];
-    this.isReadonly=this.register['send'];
-    this.register['send'] = this.registrosdb.ischecked;
-    this.register['estacion'] = this.registrosdb.estacion;
-    this.register['valor_nivel'] = this.registrosdb.valor_nivel;     
-    this.register['valor_caudal'] =this.registrosdb.valor_caudal;    
-    this.register['valor_temperatura']=this.registrosdb.valor_temperatura;
-    this.register['valor_ph']=this.registrosdb.valor_ph;  ;
-    this.register['valor_conductividad']=this.registrosdb.valor_conductividad;  ;
-    this.register['valor_oxigeno']=this.registrosdb.valor_oxigeno;  ;
-    this.register['valor_turbiedad']=this.registrosdb.valor_turbiedad;
-    this.register['programa'] =this.registrosdb.programa;   
-    this.register['equipo_caudal']= this.registrosdb.equipo_caudal;
-    this.register['equipo_nivel']=this.registrosdb.equipo_nivel;
-    this.register['equipo_multiparametro']= this.registrosdb.equipo_multiparametro;
-    this.register['equipo_turbidiometro']= this.registrosdb.equipo_turbiedad;
-    this.register['datatime'] = this.registrosdb.fecha + " " + this.registrosdb.hora; 
-    this.register['latitud'] = this.registrosdb.latitud; 
-    this.register['longitud'] = this.registrosdb.longitud; 
+      this.isReadonly=this.register['send'];
+      this.register['send'] = this.registrosdb.ischecked;
+      this.register['estacion'] = this.registrosdb.estacion;
+      this.register['valor_nivel'] = this.registrosdb.valor_nivel;     
+      this.register['valor_caudal'] =this.registrosdb.valor_caudal;    
+      this.register['valor_temperatura']=this.registrosdb.valor_temperatura;
+      this.register['valor_ph']=this.registrosdb.valor_ph;  ;
+      this.register['valor_conductividad']=this.registrosdb.valor_conductividad;  ;
+      this.register['valor_oxigeno']=this.registrosdb.valor_oxigeno;  ;
+      this.register['valor_turbiedad']=this.registrosdb.valor_turbiedad;
+      this.register['programa'] =this.registrosdb.programa;   
+      this.register['equipo_caudal']= this.registrosdb.equipo_caudal;
+      this.register['equipo_nivel']=this.registrosdb.equipo_nivel;
+      this.register['equipo_multiparametro']= this.registrosdb.equipo_multiparametro;
+      this.register['equipo_turbidiometro']= this.registrosdb.equipo_turbiedad;
+      this.register['datatime'] = this.registrosdb.fecha + " " + this.registrosdb.hora; 
+      this.register['latitud'] = this.registrosdb.latitud; 
+      this.register['longitud'] = this.registrosdb.longitud; 
+      this.register['profundidad'] = this.registrosdb.profundidad;
+      /**Nuevos Registros JVA**/
+      this.register['observacion'] = this.registrosdb.observacion;
+      this.register['id_laboratorio'] = this.registrosdb.id_laboratorio;
+      this.register['inspector'] = this.registrosdb.inspector; 
+
+      /**Nuevos Registros JRK**/
+      /*
+      this.register['metodo'],this.register['tipo_agua'],this.register['tipo_nivel'],this.register['hora_nivel']
+       */
+      this.register['metodo'] = this.registrosdb.metodo;
+      this.register['tipo_agua'] = this.registrosdb.tipo_agua;
+      this.register['tipo_nivel'] = this.registrosdb.tipo_nivel;
+      this.register['hora_nivel'] = this.registrosdb.hora_nivel;  
       console.log(this.registrosdb);
       console.log(this.register);
 
@@ -187,6 +201,40 @@ export class MonitoreoPage implements OnInit {
 
   } 
 
+
+  async limitarLongitud(event: any) {
+    const maxLength = 10;
+
+    if (event.target.value.length > maxLength) {
+        event.target.value = event.target.value.slice(0, maxLength);
+
+        const alert = await this.alertController.create({
+            header: 'Advertencia',
+            message: 'La longitud máxima permitida es de 10 caracteres.',
+            buttons: ['OK']
+        });
+
+        await alert.present();
+    }
+}
+
+
+async limitarLongitudTXT(event: any) {
+  const maxLength = 50;
+
+  if (event.target.value.length > maxLength) {
+      event.target.value = event.target.value.slice(0, maxLength);
+
+      const alert = await this.alertController.create({
+          header: 'Advertencia',
+          message: 'La longitud máxima permitida es de 50 caracteres.',
+          buttons: ['OK']
+      });
+
+      await alert.present();
+  }
+}
+
   fill(data)
   {
     
@@ -231,7 +279,7 @@ export class MonitoreoPage implements OnInit {
             else
             {
               this.templateQty[entry]['color']='success';
-              this.templateQty[entry]['icon']='checkmark-circle-outline';
+              this.templateQty[entry]['icon']='checkmark-circle';
     
             }  
     
@@ -240,7 +288,7 @@ export class MonitoreoPage implements OnInit {
         if(historicValue.trim()=='')
         {
             this.templateQty[entry]['color']='success';
-            this.templateQty[entry]['icon']='checkmark-circle-outline';
+            this.templateQty[entry]['icon']='checkmark-circle';
             this.templateQty[entry]['factor'] ='-'
     
         }
@@ -298,6 +346,20 @@ export class MonitoreoPage implements OnInit {
      this.register['valor_turbiedad']=null;
      this.register['equipo_multiparametro']=null;
 
+
+     //se agregan 3 parametros al formulario
+     this.register['observacion']=null;
+     this.register['id_laboratorio']=null;
+     this.register['inspector']=null;
+
+    //se agregan 4 parametros al formulario
+     this.register['metodo']=null;
+     this.register['tipo_agua']=null;
+     this.register['tipo_nivel']=null;
+     this.register['hora_nivel']=null;
+
+ 
+
   }
   updateMonitoreo()
   {
@@ -314,7 +376,16 @@ export class MonitoreoPage implements OnInit {
                       valor_oxigeno :this.register['valor_oxigeno'],
                       equipo_turbidimetro :this.register['equipo_turbidiometro'],
                       valor_turbiedad :this.register['valor_turbiedad'],
-                      id_monitoreo :  this.id_monitoreo  }]
+                      profundidad :this.register['profundidad'],
+                      observacion : this.register['observacion'],
+                      id_laboratorio: this.register['id_laboratorio'],
+                      inspector : this.register['inspector'],
+                      id_monitoreo :  this.id_monitoreo,
+                      metodo: this.register['metodo'],
+                      tipo_agua: this.register['tipo_agua'],
+                      tipo_nivel : this.register['tipo_nivel'],
+                      hora_nivel : this.register['hora_nivel']
+                      }]
    
     this.db.updateDataMonitoreo(updatedata[0]);  
   }
@@ -477,7 +548,7 @@ export class MonitoreoPage implements OnInit {
           {
             this.templateQty[parameter]['factor'] = factor.toFixed(1);
             this.templateQty[parameter]['color']='success';
-            this.templateQty[parameter]['icon']='checkmark-circle-outline';
+            this.templateQty[parameter]['icon']='checkmark-circle';
   
           }
 
@@ -493,7 +564,7 @@ export class MonitoreoPage implements OnInit {
     if(historicValue.trim()=='')
     {
         this.templateQty[parameter]['color']='success';
-        this.templateQty[parameter]['icon']='checkmark-circle-outline';
+        this.templateQty[parameter]['icon']='checkmark-circle';
         this.templateQty[parameter]['factor'] ='-'
 
     }
